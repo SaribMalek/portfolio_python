@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ hero.name }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="logo" href="#home">{{ hero.name|upper }}</a>
+            <nav>
+                <a href="#experience">Experience</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <p class="eyebrow">PROFESSIONAL PORTFOLIO</p>
+                <h1>{{ hero.title }}</h1>
+                <p class="subtitle">{{ hero.tagline|linebreaksbr }}</p>
+                <a class="btn btn-primary" href="#contact">Hire Me</a>
+            </div>
+            <div class="hero-card">
+                <h3>Contact Snapshot</h3>
+                <ul>
+                    <li>{{ contact_details.location }}</li>
+                    <li>{{ contact_details.phone }}</li>
+                    <li>{{ contact_details.email }}</li>
+                    <li><a href="{{ contact_details.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="{{ contact_details.upwork }}" target="_blank" rel="noopener">Upwork</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2>Work Experience</h2>
+            <div class="card-grid two-col">
+                {% for item in experiences %}
+                    <article class="card">
+                        <h3>{{ item.role }}</h3>
+                        <p class="section-intro">{{ item.company }} | {{ item.duration }}</p>
+                        <ul class="list-lines">
+                            {% for point in item.highlights %}
+                                <li>{{ point }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section section-alt">
+        <div class="container">
+            <h2>Services</h2>
+            <div class="skills-wrap">
+                {% for service in services %}
+                    <span class="skill-chip">{{ service }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="card-grid">
+                {% for project in projects %}
+                    <article class="card">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.description }}</p>
+                        <span class="pill">{{ project.stack }}</span>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section section-alt">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="card-grid two-col">
+                {% for item in education %}
+                    <article class="card">
+                        <h3>{{ item.degree }}</h3>
+                        <p class="section-intro">{{ item.school }} ({{ item.year }})</p>
+                        <p>{{ item.detail }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-wrap">
+                {% for skill in skills %}
+                    <span class="skill-chip">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+        <div class="container">
+            <h2>Availability and Pricing</h2>
+            <div class="card-grid two-col">
+                <article class="card">
+                    <h3>Rate</h3>
+                    <p><strong>Hourly:</strong> {{ pricing.hourly }}</p>
+                    <p><strong>Project:</strong> {{ pricing.project_based }}</p>
+                </article>
+                <article class="card">
+                    <h3>Workflow</h3>
+                    <p><strong>Communication:</strong> {{ pricing.communication }}</p>
+                    <p><strong>Tracking:</strong> {{ pricing.tracking }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container contact-grid">
+            <div>
+                <h2>Contact</h2>
+                <p class="section-intro">Send your requirements and timeline. I will respond with a clear plan and estimate.</p>
+                <p class="contact-note">Direct Email: {{ contact_details.email }}</p>
+                <p class="contact-note">Phone: {{ contact_details.phone }}</p>
+            </div>
+            <div class="form-card">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert success">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-primary" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
